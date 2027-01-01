@@ -1,4 +1,4 @@
-<img src="docs/call.png" width="100%" alt="A call between two people, each drawn in green ASCII characters inside a text-mode window">
+<img src="docs/call.png" width="100%" alt="A call between four people, each drawn in green ASCII characters inside a text-mode window">
 
 # Gunthercall
 
