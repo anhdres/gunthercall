@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06110d">
+<meta name="robots" content="noindex">
+<title>Gunthercall</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2306110d' d='M0 0h16v16H0z'/%3E%3Cpath fill='%237dffb0' d='M1 1h14v1h-14zM1 11h14v1h-14zM1 1h1v11h-1zM14 1h1v11h-1zM4 4h2v2h-2zM10 4h2v2h-2zM4 7h1v2h-1zM11 7h1v2h-1zM4 8h8v1h-8zM3 13h3v1h-3zM10 13h3v1h-3zM4 12h1v1h-1zM11 12h1v1h-1z'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gunthercall">
+<link rel="preload" href="font-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="lobby">
+<h1 aria-label="Gunthercall">
+<pre class="wide" aria-hidden="true"> ██████╗ ██╗   ██╗███╗   ██╗████████╗██╗  ██╗███████╗██████╗  ██████╗ █████╗ ██╗     ██╗
+██╔════╝ ██║   ██║████╗  ██║╚══██╔══╝██║  ██║██╔════╝██╔══██╗██╔════╝██╔══██╗██║     ██║
+██║  ███╗██║   ██║██╔██╗ ██║   ██║   ███████║█████╗  ██████╔╝██║     ███████║██║     ██║
+██║   ██║██║   ██║██║╚██╗██║   ██║   ██╔══██║██╔══╝  ██╔══██╗██║     ██╔══██║██║     ██║
+╚██████╔╝╚██████╔╝██║ ╚████║   ██║   ██║  ██║███████╗██║  ██║╚██████╗██║  ██║███████╗███████╗
+ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝</pre>
+<pre class="tall" aria-hidden="true"> ██████╗ ██╗   ██╗███╗   ██╗████████╗██╗  ██╗███████╗██████╗
+██╔════╝ ██║   ██║████╗  ██║╚══██╔══╝██║  ██║██╔════╝██╔══██╗
+██║  ███╗██║   ██║██╔██╗ ██║   ██║   ███████║█████╗  ██████╔╝
+██║   ██║██║   ██║██║╚██╗██║   ██║   ██╔══██║██╔══╝  ██╔══██╗
+╚██████╔╝╚██████╔╝██║ ╚████║   ██║   ██║  ██║███████╗██║  ██║
+ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+ ██████╗ █████╗ ██╗     ██╗
+██╔════╝██╔══██╗██║     ██║
+██║     ███████║██║     ██║
+██║     ██╔══██║██║     ██║
+╚██████╗██║  ██║███████╗███████╗
+ ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝</pre>
+</h1>
+<p id="invite">P2P video calls for up to four people. H4x0r style.</p>
+<div class="desk">
+  <section class="win" data-title="camera check" id="checkwin">
+    <div class="screen" id="checkscreen">
+      <pre class="link art" aria-hidden="true"></pre>
+      <canvas id="checkascii" hidden></canvas>
+      <video id="check" class="mirror" autoplay playsinline muted hidden></video>
+    </div>
+    <p class="meter" id="meter" hidden>Mic <span id="bars" aria-hidden="true"></span></p>
+    <button id="trycam">Test my camera</button>
+    <button id="checkview" role="switch" aria-checked="true" aria-label="1337" aria-describedby="about1337"><span>1337</span><span class="track"></span><span id="onoff"></span></button>
+    <p id="about1337" class="dim"></p>
+  </section>
+  <section class="win" data-title="start" id="startwin">
+    <form id="join">
+      <label for="name">Your name</label>
+      <div class="field"><span aria-hidden="true">&gt;</span><input id="name" maxlength="12" autocomplete="given-name" placeholder="optional"></div>
+      <button class="go" id="go" disabled>Loading...</button>
+    </form>
+    <p id="hint"></p>
+    <form id="byid">
+      <label for="callid">Or join a call</label>
+      <div class="field"><span aria-hidden="true">&gt;</span><input id="callid" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="call ID or link" aria-describedby="badid"></div>
+      <p id="badid" role="alert"></p>
+      <button id="joinid">Join call</button>
+    </form>
+    <div id="problem" role="alert" hidden>
+      <p id="problemtext"></p>
+      <button id="anyway">Join without camera or mic</button>
+    </div>
+    <div id="foot">
+      <div id="install" hidden>
+        <button id="doinstall">Install app</button>
+        <p id="installhint" class="dim" role="status"></p>
+      </div>
+      <select id="langpick" class="lang" aria-label="Language"></select>
+    </div>
+  </section>
+</div>
+<!-- The AGPL asks that people using your copy can get its source. If you change Gunthercall, point this at yours. -->
+<p id="source" class="dim"><a href="https://github.com/anhdres/gunthercall" target="_blank" rel="noopener">Source code</a>, AGPL-3.0</p>
+</main>
+
+<main id="call" hidden>
+  <header>
+    <span id="who">Gunthercall</span>
+    <span id="health" role="status"></span>
+    <time id="clock"></time>
+  </header>
+  <div id="area">
+    <section class="win" data-title="waiting" id="stage">
+      <div class="screen">
+        <div id="lonely">
+          <pre class="link art" aria-hidden="true"></pre>
+          <p id="lonelytext"></p>
+          <p id="nomic" role="alert" hidden>Your microphone didn't start, so nobody can hear you. Press the mic button to try again.</p>
+          <div id="linkbox">
+            <input id="linkurl" readonly aria-label="Call link">
+            <div class="row">
+              <button class="go" id="copy">Copy link</button>
+              <button id="share" hidden>Send link</button>
+              <button id="fresh">Make a new link</button>
+            </div>
+          </div>
+          <p id="thisid"></p>
+        </div>
+      </div>
+    </section>
+    <section class="win float" data-title="you" data-min id="selfwin">
+      <div class="screen" id="selfscreen">
+        <video id="self" class="mirror" autoplay playsinline muted></video>
+        <canvas id="selfascii" hidden></canvas>
+        <pre class="face art" id="selfface" aria-hidden="true" hidden></pre>
+      </div>
+      <p class="vu" id="selfvu" title="Sound from your microphone"></p>
+    </section>
+    <p id="overlay" class="note" role="status" hidden></p>
+    <button id="unblock" class="go" hidden>Tap to hear the call</button>
+  </div>
+  <section class="win float" data-title="1337" id="ask" role="alertdialog" aria-labelledby="asktext" hidden>
+    <p id="asktext"></p>
+    <div class="row"><button class="go" id="askno">Keep 1337 on</button><button id="askyes">Agree to show video</button></div>
+  </section>
+  <section class="win" data-title="settings" data-close id="settings" hidden>
+    <div class="pane">
+      <label for="cam">Camera</label><select id="cam"></select>
+      <label for="mic">Microphone</label><select id="mic"></select>
+      <label for="out" id="outlabel">Speaker</label><select id="out"></select>
+      <fieldset id="picture"><legend>Picture</legend></fieldset>
+      <p class="dim">With 3 or 4 people, each copy you send is smaller. With 1337 on, only characters are sent, under 100 kbps.</p>
+      <label for="lang">Language</label><select id="lang" class="lang"></select>
+      <button id="copylink">Copy call link</button>
+      <p id="details" class="dim"></p>
+    </div>
+  </section>
+  <nav id="bar" aria-label="Call controls">
+    <button id="bmic" aria-pressed="true">Mic</button>
+    <button id="bcam" aria-pressed="true">Cam</button>
+    <button id="bscreen">Share screen</button>
+    <button id="bview" aria-pressed="false">Layout</button>
+    <button id="bascii" title="Everyone sends only ASCII, never video" class="lit" aria-pressed="true">1337</button>
+    <button id="bset" aria-expanded="false">Settings</button>
+    <button id="bend" class="stop">Hang up</button>
+  </nav>
+</main>
+
+<main id="over" hidden>
+  <section class="win" data-title="call ended">
+    <pre class="art" aria-hidden="true">
+┌─────────┐       ┌─────────┐
+│  ─   ─  │       │  ─   ─  │
+│    ▄    ├── × ──┤    ▄    │
+└──┬───┬──┘       └──┬───┬──┘
+  ▀▀   ▀▀           ▀▀   ▀▀</pre>
+    <p id="overtext"></p>
+    <div class="row"><button class="go" id="again">Call again</button></div>
+  </section>
+</main>
+
+<template id="guest">
+  <section class="win guest" data-title="guest">
+    <div class="screen">
+      <video autoplay playsinline muted></video>
+      <canvas hidden></canvas>
+      <pre class="face art" aria-hidden="true" hidden></pre>
+      <p class="note" role="status" hidden></p>
+    </div>
+    <p class="vu" title="Sound arriving from this person"></p>
+    <audio autoplay></audio>
+  </section>
+</template>
+<noscript>Gunthercall needs JavaScript to run.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

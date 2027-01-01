@@ -1,0 +1,11 @@
+# Your relay key and room names. Never commit these.
+config.php
+# Live handshakes and temporary relay passwords.
+gunthercall/data/*
+!gunthercall/data/.htaccess
+# Notes and logins that live beside the project.
+/*.txt
+.env*
+*.zip
+.DS_Store
+Thumbs.db
