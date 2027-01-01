@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Gunthercall">
 <link rel="preload" href="font-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.color = localStorage['gc.color'] || ''; } catch {}</script>
 </head>
 <body>
 
@@ -125,8 +126,9 @@
       <label for="cam">Camera</label><select id="cam"></select>
       <label for="mic">Microphone</label><select id="mic"></select>
       <label for="out" id="outlabel">Speaker</label><select id="out"></select>
-      <fieldset id="picture"><legend>Picture</legend></fieldset>
+      <fieldset id="picture" class="pick"><legend>Picture</legend></fieldset>
       <p class="dim">With 3 or 4 people, each copy you send is smaller. With 1337 on, only characters are sent, under 100 kbps.</p>
+      <fieldset id="color" class="pick"><legend>Phosphor</legend></fieldset>
       <label for="lang">Language</label><select id="lang" class="lang"></select>
       <button id="copylink">Copy call link</button>
       <p id="details" class="dim"></p>
@@ -136,7 +138,7 @@
     <button id="bmic" aria-pressed="true">Mic</button>
     <button id="bcam" aria-pressed="true">Cam</button>
     <button id="bscreen">Share screen</button>
-    <button id="bview" aria-pressed="false">Layout</button>
+    <button id="bview" title="Layout">PiP</button>
     <button id="bascii" title="Everyone sends only ASCII, never video" class="lit" aria-pressed="true">1337</button>
     <button id="bset" aria-expanded="false">Settings</button>
     <button id="bend" class="stop">Hang up</button>

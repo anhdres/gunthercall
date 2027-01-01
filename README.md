@@ -4,14 +4,40 @@
 
 **P2P video calls for up to four people. H4x0r style.** Send a link, they press Join, you are talking. There is no account and nothing to install, and it runs on any ordinary PHP web hosting.
 
-**[Try it](https://anhdres.com/gunthercall/)** · [Put it on your own site](#put-it-on-your-own-site) · [Add a relay](#add-a-relay) · [Privacy](#privacy)
+**[Try it](https://anhdres.com/gunthercall/)** · [In a call](#in-a-call) · [Put it on your own site](#put-it-on-your-own-site) · [Add a relay](#add-a-relay) · [Privacy](#privacy)
 
 - **Low delay first.** Sound and picture go straight from browser to browser, and on a weak connection the picture loses sharpness instead of falling behind.
 - **1337.** Everyone is drawn in ASCII. Each computer sends only the characters, never the camera picture. One press turns it on for the whole call, and turning it off needs everyone to agree. Prefer a normie call? Switch it off before you join.
 - **Made for people who don't do settings.** One big button, plain words, and 15 languages picked from the browser.
 - **Works as an app.** Install it on a phone and join by call ID.
+- **Three phosphors.** Green, amber or white, like the screens it comes from.
 
 <img src="docs/welcome.png" width="100%" alt="The welcome page, with a camera check on the left and the Start call button on the right">
+
+## In a call
+
+**Phosphor.** Settings has three looks, named after the phosphors that coated the screens of old terminals. Each person picks their own, and the browser remembers it.
+
+| Phosphor | Color |
+| --- | --- |
+| `P1` | Green. This is the default |
+| `P3` | Amber |
+| `P4` | White on black |
+
+**Picture.** Everyone chooses what they send, and can change it during the call.
+
+| Setting | Resolution | Frames per second | Video | Sound |
+| --- | --- | --- | --- | --- |
+| `ultralow dial-up` | 480x270 | 15 | 300 kbps | The browser's choice, about 32 kbps |
+| `normal shit` | 960x540 | 30 | 1.2 Mbps | The browser's choice, about 32 kbps |
+| `fibermaxxing` | 1280x720 | 30 | 2.5 Mbps | 64 kbps |
+
+These are upper limits. With three or four people, each copy of the picture is smaller. With 1337 on, no video is sent at all, only characters: about 100 kbps per person, sound included.
+
+- **PiP or Split.** See yourself in a small window that you can drag and collapse, or give everyone the same space. The button names the layout you have now.
+- **Sound meters.** A row of `░▒▓█` under each picture shows who is making noise. It turns yellow when loud and red when it clips, and becomes a row of `X` when the mic is off.
+- **Route sign.** The title bar of each window says whether that connection is direct or goes through a relay.
+- **Screen sharing**, in browsers that support it.
 
 ## Put it on your own site
 

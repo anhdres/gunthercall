@@ -138,6 +138,7 @@ async function unpack(buf) {
   return { cols, rows, levels, no: b[3] << 8 | b[4] };
 }
 
+let shade = {}; // the colors of 1337, set by paint()
 function draw(canvas, { cols, rows, levels }, mirror, whole) {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
@@ -151,8 +152,8 @@ function draw(canvas, { cols, rows, levels }, mirror, whole) {
   }
   const g = canvas.getContext('2d');
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = '#030806'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#7dffb0'; g.textBaseline = 'top'; g.font = `${ch}px ${inkFont}`;
+  g.fillStyle = shade.back; g.fillRect(0, 0, w, h);
+  g.fillStyle = shade.glow; g.textBaseline = 'top'; g.font = `${ch}px ${inkFont}`;
   for (let y = 0; y < rows; y++) {
     let line = '';
     for (let x = 0; x < cols; x++) line += RAMP[levels[y * cols + (mirror ? cols - 1 - x : x)]];
@@ -224,6 +225,25 @@ for (const [id, p] of Object.entries(PICTURE)) {
   label.append(radio, name, facts);
   $('picture').append(label);
 }
+
+// Three looks, named after the phosphors of old screens: green, amber and white.
+// style.css holds their colors.
+const COLORS = { '': 'P1', amber: 'P3', dos: 'P4' };
+for (const [id, text] of Object.entries(COLORS)) {
+  const label = document.createElement('label'), radio = document.createElement('input'), name = document.createElement('span');
+  Object.assign(radio, { type: 'radio', name: 'color', value: id, checked: id === (saved.get('color') in COLORS ? saved.get('color') : '') });
+  name.textContent = text;
+  label.append(radio, name);
+  $('color').append(label);
+}
+function paint(id) {
+  document.documentElement.dataset.color = id;
+  const css = getComputedStyle(document.documentElement);
+  shade = { back: css.getPropertyValue('--deep').trim(), glow: css.getPropertyValue('--glow').trim() };
+  document.querySelector('meta[name=theme-color]').content = css.getPropertyValue('--bg').trim();
+}
+paint(saved.get('color'));
+$('color').onchange = e => { saved.set('color', e.target.value); paint(e.target.value); };
 
 const wants = {
   audio: () => ({
@@ -668,8 +688,7 @@ let split = saved.get('view') === 'split';
 function layout() {
   const area = $('area'), W = area.clientWidth, H = area.clientHeight;
   area.classList.toggle('split', split);
-  $('bview').setAttribute('aria-pressed', split);
-  $('bview').classList.toggle('lit', split);
+  $('bview').textContent = split ? tr('Split') : 'PiP'; // the one you have now
   if (!W || !H) return;
   const wins = [...area.children].filter(w => w.classList.contains('win') && !w.hidden && (split || w !== $('selfwin')));
   // Pick the number of columns that leaves the biggest 4:3 picture in each.

@@ -31,6 +31,10 @@ Calls start in 1337. To start with normal video, share a link with ?normie
 before the #, like  .../gunthercall/?normie#your-room . ?1337 does the
 opposite. "Copy link" adds ?normie by itself while 1337 is off.
 
+PHOSPHOR
+Settings has three looks: P1 (green), P3 (amber) and P4 (white on black).
+Each person picks their own, and the browser remembers it.
+
 AS AN APP
 On a phone, "Install app" on the welcome page adds it to the home screen.
 The app and the plain address open on the welcome page. "Start call" makes a
