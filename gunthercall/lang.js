@@ -92,6 +92,7 @@ const TEXTS = {
   'Good': ['Gut', 'Buena', 'Bonne', '良好', 'Boa', '良好', 'Хорошая', '좋음', 'अच्छा', 'Dobre', 'Dobré', 'God', 'Bra', 'Bra'],
   'Weak': ['Schwach', 'Débil', 'Faible', '不安定', 'Fraca', '较差', 'Слабая', '약함', 'कमज़ोर', 'Słabe', 'Slabé', 'Svag', 'Svag', 'Svak'],
   'Good connection': ['Gute Verbindung', 'Buena conexión', 'Bonne connexion', '接続良好', 'Boa conexão', '连接良好', 'Хорошая связь', '연결 좋음', 'अच्छा कनेक्शन', 'Dobre połączenie', 'Dobré připojení', 'God forbindelse', 'Bra anslutning', 'God forbindelse'],
+  'So-so connection': ['Mittelmäßige Verbindung', 'Conexión regular', 'Connexion moyenne', '接続はまあまあ', 'Conexão regular', '连接一般', 'Связь средняя', '연결 보통', 'ठीक-ठाक कनेक्शन', 'Średnie połączenie', 'Průměrné připojení', 'Middelmådig forbindelse', 'Medelbra anslutning', 'Middels forbindelse'],
   'Weak connection': ['Schwache Verbindung', 'Conexión débil', 'Connexion faible', '接続が不安定', 'Conexão fraca', '连接较差', 'Слабая связь', '연결 약함', 'कमज़ोर कनेक्शन', 'Słabe połączenie', 'Slabé připojení', 'Svag forbindelse', 'Svag anslutning', 'Svak forbindelse'],
 
   // 1337

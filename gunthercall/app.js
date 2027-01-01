@@ -584,7 +584,7 @@ const nameOf = t => t.name || tr('Guest');
 function addTile(link) {
   const win = $('guest').content.firstElementChild.cloneNode(true), q = x => win.querySelector(x);
   frame(win);
-  const t = { link, win, name: '', info: {}, live: false, weak: 0, video: q('video'), audio: q('audio'), canvas: q('canvas'), face: q('.face'), vu: q('.vu'), note: q('.note') };
+  const t = { link, win, name: '', info: {}, live: false, mood: q('.mood'), video: q('video'), audio: q('audio'), canvas: q('canvas'), face: q('.face'), vu: q('.vu'), note: q('.note') };
   t.face.textContent = FACE;
   // In the title bar: a plain wire when direct, a box in the middle when relayed.
   t.route = document.createElement('b');
@@ -678,6 +678,7 @@ function update() {
   const names = live.map(nameOf).join(', ');
   $('who').textContent = inCall ? names : 'Gunthercall';
   document.title = inCall ? tr('In call: {names}', { names }) : 'Gunthercall';
+  moods();
   layout();
 }
 const show2 = (el, on) => { el.hidden = !on; };
@@ -852,13 +853,32 @@ function showRoute(t) {
   t.route.classList.toggle('relayed', !!relayed);
 }
 
+// A face under each of the others, across from the sound meter. Round trip in ms, lost packets, and how
+// unevenly the sound arrives in seconds: over the first row is so-so, over the second is bad.
+const LIMITS = [[200, .02, .03], [350, .06, .08]];
+const MOODS = [['🙂', 'Good connection'], ['😐', 'So-so connection'], ['😞', 'Weak connection']];
+function rate(was, ping, loss, jitter) {
+  // Averaged over a few seconds, and a bit slower to cheer up, so that it doesn't flicker.
+  const old = was?.avg || [ping, 0, 0], avg = [ping, loss, jitter].map((v, i) => old[i] + (v - old[i]) * .3);
+  const over = k => avg.some((v, i) => v > LIMITS[k][i] * (was?.level > k ? .8 : 1));
+  return { avg, level: over(1) ? 2 : over(0) ? 1 : 0 };
+}
+function moods() {
+  for (const t of tiles.values()) {
+    const [face, text] = MOODS[!t.live || !t.line ? -1 : t.link.state !== 'connected' ? 2 : t.line.level] || ['', ''];
+    t.mood.textContent = face;
+    t.mood.title = t.mood.ariaLabel = tr(text);
+  }
+}
+
 function stats(t) {
   const s = t.stats;
   t.leetFps = t.frames || 0;
   t.frames = 0;
-  t.weak = s.ping > 350 || s.loss > .06 ? Math.min(t.weak + 1, 6) : Math.max(t.weak - 1, 0);
+  t.line = rate(t.line, s.ping, s.loss, s.jitter);
+  moods();
   showRoute(t);
-  const known = [...tiles.values()].filter(x => x.live && x.stats), weak = known.filter(x => x.weak >= 3);
+  const known = [...tiles.values()].filter(x => x.live && x.stats), weak = known.filter(x => x.line.level > 1);
   $('health').className = weak.length ? 'weak' : '';
   $('health').textContent = `${tr((weak.length ? 'Weak' : 'Good') + (innerWidth < 500 ? '' : ' connection'))}${weak.length && known.length > 1 && innerWidth > 700 ? ` (${weak.map(nameOf).join(', ')})` : ''}, ${Math.max(...known.map(x => x.stats.ping))} ms`;
   $('details').textContent = known.map(x => [

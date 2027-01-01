@@ -406,7 +406,7 @@ class Link extends EventTarget {
       relayed,
       ping: Math.round((pair.currentRoundTripTime || 0) * 1000),
       kbps: Math.round(d('bytes') * 8 / (now.at - was.at)),
-      loss: d('lost') / Math.max(1, d('lost') + d('got')),
+      loss: d('lost') / Math.max(1, d('lost') + d('got')), jitter: audio?.jitter || 0,
       buffer: d('shown') ? Math.round(d('held') / d('shown') * 1000) : null,
       fps: Math.round(video?.framesPerSecond || 0),
       size: video?.frameWidth ? `${video.frameWidth}x${video.frameHeight}` : '',

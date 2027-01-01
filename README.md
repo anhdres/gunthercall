@@ -36,6 +36,7 @@ These are upper limits. With three or four people, each copy of the picture is s
 
 - **PiP or Split.** See yourself in a small window that you can drag and collapse, or give everyone the same space. The button names the layout you have now.
 - **Sound meters.** A row of `░▒▓█` under each picture shows who is making noise. It turns yellow when loud and red when it clips, and becomes a row of `X` when the mic is off.
+- **Connection faces.** 🙂, 😐 or 😞 under each of the others shows how well their sound and picture reach you: the round trip, lost packets and how evenly the sound arrives.
 - **Route sign.** The title bar of each window says whether that connection is direct or goes through a relay.
 - **Screen sharing**, in browsers that support it.
 

@@ -111,10 +111,12 @@ header{display:flex;gap:2ch;justify-content:space-between;white-space:nowrap}
 #health.weak{color:var(--warn)}
 /* Everyone shares this area. app.js picks the number of columns. */
 #area{position:relative;display:grid;gap:8px;grid-auto-rows:minmax(0,1fr)}
-#area>.win{padding:var(--lh) var(--ch);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#area>.win{padding:var(--lh) var(--ch);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto}
+#area>.win>.screen{grid-column:1/-1}
 .vu{height:16px;padding-top:2px;font-size:11px;line-height:14px;max-width:none;white-space:pre;overflow:hidden;color:var(--line);user-select:none;-webkit-user-select:none}
 .vu.off,.vu.hot{color:var(--warn)}
 .vu.clip{color:var(--stop)}
+.mood{height:16px;padding-top:2px;font-size:15px;line-height:14px;user-select:none;-webkit-user-select:none}
 #area .screen{width:100%;height:100%;container-type:size}
 .guest .edge.t b:first-of-type,#selfwin .edge.t b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 .guest .face,.split #selfface{font-size:16.5px;line-height:21px}
@@ -126,6 +128,7 @@ header{display:flex;gap:2ch;justify-content:space-between;white-space:nowrap}
 #linkbox .row{justify-content:center}
 #linkurl{width:100%;background:#000;border:1px dashed var(--line);color:var(--glow);padding:11px;text-align:center;text-overflow:ellipsis}
 #selfwin{right:22px;bottom:34px;width:260px}
+#area>.guest:not([hidden])~#selfwin{bottom:44px} /* clear of the face below the picture */
 #area #selfscreen{aspect-ratio:var(--shape,4/3);height:auto}
 #selfwin.tall{width:170px}
 #area.split #selfscreen{aspect-ratio:auto;height:100%}
